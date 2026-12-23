@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { PlayerService } from './player.service';
 
 export interface Player {
   id: number;
@@ -14,13 +15,7 @@ export interface Player {
   styleUrl: './app.css',
 })
 export class App {
-  players: Player[] = [
-    { id: 1, name: 'Alex', position: 'Forward' },
-    { id: 2, name: 'Ben', position: 'Midfielder' },
-    { id: 3, name: 'Chris', position: 'Defender' },
-    { id: 4, name: 'Dana', position: 'Goalkeeper' },
-    { id: 5, name: 'Eli', position: 'Forward' },
-  ];
+  players = inject(PlayerService).players;
 
   isLoading: boolean = true;
 
@@ -28,5 +23,5 @@ export class App {
 
   roleOptions: string[] = ['view', 'edit', 'delete'];
 
-  protected readonly title = signal('angular-control-structures');
+  protected readonly title = 'angular-control-structures';
 }
